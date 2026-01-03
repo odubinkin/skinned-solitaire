@@ -1,0 +1,14 @@
+{
+  "skins": [
+    {
+      "id": "classic",
+      "name": "Classic Noir",
+      "path": "./skins/classic"
+    },
+    {
+      "id": "sunset",
+      "name": "Sunset Lines",
+      "path": "./skins/sunset"
+    }
+  ]
+}

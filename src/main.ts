@@ -7,6 +7,23 @@ type Card = {
   faceUp: boolean;
 };
 
+type SkinMeta = {
+  id: string;
+  name: string;
+  path: string;
+};
+
+type SkinDefinition = {
+  id: string;
+  name: string;
+  cardWidth: number;
+  cardHeight: number;
+  back: string;
+  cards: Record<string, string>;
+};
+
+type SkinEntry = SkinDefinition & { path: string };
+
 type PileLocation =
   | { area: "stock" }
   | { area: "waste" }
@@ -62,6 +79,8 @@ const state = {
 };
 
 let dragState: DragState | null = null;
+let skins: SkinEntry[] = [];
+let currentSkin: SkinEntry | null = null;
 
 function createDeck(): Card[] {
   const deck: Card[] = [];
@@ -141,6 +160,12 @@ function getRankLabel(rank: number): string {
   return labels[rank - 1] ?? String(rank);
 }
 
+function getCardKey(card: Card): string {
+  const rankLabel = getRankLabel(card.rank);
+  const suitMap: Record<Suit, string> = { hearts: "H", diamonds: "D", clubs: "C", spades: "S" };
+  return `${rankLabel}${suitMap[card.suit]}`;
+}
+
 function createCardElement(card: Card, location: PileLocation): HTMLDivElement {
   const el = document.createElement("div");
   el.className = "card";
@@ -152,6 +177,19 @@ function createCardElement(card: Card, location: PileLocation): HTMLDivElement {
   }
   if (location.area === "foundation") {
     el.dataset.foundation = String(location.index);
+  }
+
+  if (currentSkin) {
+    const skinFile = card.faceUp ? currentSkin.cards[getCardKey(card)] : currentSkin.back;
+    if (skinFile) {
+      el.classList.add("card-skin");
+      el.style.backgroundImage = `url(${currentSkin.path}/${skinFile})`;
+      el.style.width = `${currentSkin.cardWidth}px`;
+      el.style.height = `${currentSkin.cardHeight}px`;
+      el.setAttribute("aria-label", `${getRankLabel(card.rank)}${suitSymbols[card.suit]}`);
+      if (!card.faceUp) el.classList.add("face-down");
+      return el;
+    }
   }
 
   if (!card.faceUp) {
@@ -173,6 +211,7 @@ function createCardElement(card: Card, location: PileLocation): HTMLDivElement {
 
 function renderBoard() {
   tableau.innerHTML = "";
+  const cardHeight = currentSkin?.cardHeight ?? 170;
   for (let col = 0; col < state.tableau.length; col += 1) {
     const columnEl = document.createElement("div");
     columnEl.className = "tableau-column drop-target";
@@ -188,7 +227,7 @@ function renderBoard() {
 
     const spacer = document.createElement("div");
     spacer.className = "card-stack-spacer";
-    spacer.style.height = `${Math.max(0, cards.length - 1) * 26 + 180}px`;
+    spacer.style.height = `${Math.max(0, cards.length - 1) * 26 + cardHeight}px`;
     columnEl.appendChild(spacer);
     tableau.appendChild(columnEl);
   }
@@ -502,20 +541,52 @@ function checkWin() {
 }
 
 function setupSkinMenu() {
-  const options = [
-    { id: "classic", label: "Classic Noir" },
-    { id: "sunset", label: "Sunset Lines" },
-  ];
-  for (const option of options) {
+  skinSelect.innerHTML = "";
+  for (const option of skins) {
     const el = document.createElement("option");
     el.value = option.id;
-    el.textContent = option.label;
+    el.textContent = option.name;
     skinSelect.appendChild(el);
+  }
+}
+
+async function loadSkins() {
+  try {
+    const response = await fetch("./skins/index.json");
+    if (!response.ok) throw new Error("skin index missing");
+    const index = (await response.json()) as { skins: SkinMeta[] };
+    const loaded: SkinEntry[] = [];
+    for (const meta of index.skins) {
+      const skinResponse = await fetch(`${meta.path}/skin.json`);
+      if (!skinResponse.ok) continue;
+      const skin = (await skinResponse.json()) as SkinDefinition;
+      loaded.push({ ...skin, path: meta.path });
+    }
+    skins = loaded;
+    setupSkinMenu();
+    const saved = window.localStorage.getItem("solitaire.skin");
+    const fallback = skins[0]?.id ?? "";
+    const target = saved && skins.some((skin) => skin.id === saved) ? saved : fallback;
+    if (target) {
+      skinSelect.value = target;
+      currentSkin = skins.find((skin) => skin.id === target) ?? null;
+    }
+  } catch {
+    skins = [];
+    setupSkinMenu();
+    currentSkin = null;
   }
 }
 
 newGameBtn.addEventListener("click", () => {
   dealNewGame();
+});
+
+skinSelect.addEventListener("change", () => {
+  const selected = skinSelect.value;
+  currentSkin = skins.find((skin) => skin.id === selected) ?? null;
+  window.localStorage.setItem("solitaire.skin", selected);
+  renderBoard();
 });
 
 stockPile.addEventListener("click", handleStockClick);
@@ -525,6 +596,8 @@ document.addEventListener("pointermove", handlePointerMove);
 document.addEventListener("pointerup", handlePointerUp);
 document.addEventListener("dblclick", handleCardDoubleClick);
 
-setupSkinMenu();
+loadSkins().finally(() => {
+  renderBoard();
+});
 startTimer();
 dealNewGame();

@@ -19,7 +19,7 @@
     {
       "id": "T-028",
       "title": "Add card skins and skin selector UI",
-      "status": "TODO",
+      "status": "DOING",
       "priority": "high",
       "owner": "orchestrator",
       "tags": ["solitaire", "skins", "assets"]

@@ -191,6 +191,12 @@ button.primary:hover {
   font-weight: 600;
 }
 
+.card.card-skin {
+  background-size: cover;
+  background-position: center;
+  padding: 0;
+}
+
 .card.face-down {
   background: linear-gradient(135deg, #1f2f43, #0b1420);
   color: rgba(255, 255, 255, 0.6);
