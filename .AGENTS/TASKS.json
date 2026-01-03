@@ -1,0 +1,28 @@
+{
+  "tasks": [
+    {
+      "id": "T-026",
+      "title": "Build Solitaire game scaffold",
+      "status": "DOING",
+      "priority": "high",
+      "owner": "orchestrator",
+      "tags": ["solitaire", "ui"]
+    },
+    {
+      "id": "T-027",
+      "title": "Implement game logic and statistics",
+      "status": "TODO",
+      "priority": "high",
+      "owner": "orchestrator",
+      "tags": ["solitaire", "logic", "stats"]
+    },
+    {
+      "id": "T-028",
+      "title": "Add card skins and skin selector UI",
+      "status": "TODO",
+      "priority": "high",
+      "owner": "orchestrator",
+      "tags": ["solitaire", "skins", "assets"]
+    }
+  ]
+}

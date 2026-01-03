@@ -1,0 +1,215 @@
+:root {
+  --bg-1: #0f3b2e;
+  --bg-2: #0b2f4a;
+  --accent: #f1c14f;
+  --accent-2: #ff835e;
+  --ink: #f5f1e8;
+  --muted: #c8c3b6;
+  --panel: rgba(12, 29, 38, 0.75);
+  --panel-strong: rgba(18, 46, 60, 0.9);
+  --card-gap: 14px;
+  --radius: 16px;
+  --shadow: 0 18px 35px rgba(2, 12, 16, 0.45);
+  --font-main: "Space Grotesk", "IBM Plex Sans", "Trebuchet MS", sans-serif;
+  --font-display: "Fraunces", "Georgia", serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-main);
+  color: var(--ink);
+  background: radial-gradient(circle at 20% 20%, #1b6650 0%, transparent 45%),
+    radial-gradient(circle at 80% 10%, #25506e 0%, transparent 40%),
+    linear-gradient(130deg, var(--bg-1), var(--bg-2));
+  padding: 28px;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 24px;
+  align-items: start;
+}
+
+.topbar {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  letter-spacing: 0.5px;
+}
+
+.brand-subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+select,
+button {
+  font-family: var(--font-main);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 10px 12px;
+  font-size: 14px;
+  background: rgba(7, 20, 28, 0.7);
+  color: var(--ink);
+}
+
+button.primary {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  color: #2a1e0a;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(241, 193, 79, 0.25);
+}
+
+.table {
+  display: grid;
+  gap: 20px;
+}
+
+.stock-area {
+  display: grid;
+  grid-template-columns: repeat(2, 140px) 1fr;
+  gap: var(--card-gap);
+  align-items: center;
+}
+
+.foundations {
+  display: grid;
+  grid-template-columns: repeat(4, 140px);
+  gap: var(--card-gap);
+  justify-content: end;
+}
+
+.pile {
+  position: relative;
+  height: 180px;
+  border-radius: 14px;
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  background: rgba(8, 25, 30, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pile-label {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.35);
+  font-family: var(--font-display);
+}
+
+.tableau {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(120px, 1fr));
+  gap: var(--card-gap);
+}
+
+.tableau-column {
+  min-height: 420px;
+  padding: 8px;
+  border-radius: 14px;
+  background: rgba(9, 24, 32, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.stats {
+  background: var(--panel-strong);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 24px;
+}
+
+.stats-header {
+  font-family: var(--font-display);
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.stats-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(7, 19, 26, 0.6);
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stock-area {
+    grid-template-columns: repeat(2, minmax(120px, 1fr));
+  }
+
+  .foundations {
+    grid-template-columns: repeat(2, minmax(120px, 1fr));
+    justify-content: start;
+  }
+
+  .stats {
+    position: static;
+  }
+}
