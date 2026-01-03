@@ -11,7 +11,7 @@
     {
       "id": "T-027",
       "title": "Implement game logic and statistics",
-      "status": "TODO",
+      "status": "DOING",
       "priority": "high",
       "owner": "orchestrator",
       "tags": ["solitaire", "logic", "stats"]

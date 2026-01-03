@@ -1,11 +1,11 @@
 ## Backlog
 
-- [ ] [T-027] Implement game logic and statistics
 - [ ] [T-028] Add card skins and skin selector UI
 
 ## In Progress
 
 - [ ] [T-026] Build Solitaire game scaffold
+- [ ] [T-027] Implement game logic and statistics
 
 ## Done
 

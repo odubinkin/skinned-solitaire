@@ -20,6 +20,7 @@
           </label>
           <button id="newGameBtn" class="primary">Новая игра</button>
         </div>
+        <div id="statusMessage" class="status-message" aria-live="polite"></div>
       </header>
 
       <main class="table">
@@ -31,10 +32,10 @@
             <div class="pile-label">Сброс</div>
           </div>
           <div class="foundations" id="foundationRow">
-            <div class="pile" data-foundation="0"><div class="pile-label">♥</div></div>
-            <div class="pile" data-foundation="1"><div class="pile-label">♦</div></div>
-            <div class="pile" data-foundation="2"><div class="pile-label">♣</div></div>
-            <div class="pile" data-foundation="3"><div class="pile-label">♠</div></div>
+            <div class="pile drop-target" data-drop-type="foundation" data-foundation="0"><div class="pile-label">♥</div></div>
+            <div class="pile drop-target" data-drop-type="foundation" data-foundation="1"><div class="pile-label">♦</div></div>
+            <div class="pile drop-target" data-drop-type="foundation" data-foundation="2"><div class="pile-label">♣</div></div>
+            <div class="pile drop-target" data-drop-type="foundation" data-foundation="3"><div class="pile-label">♠</div></div>
           </div>
         </section>
 

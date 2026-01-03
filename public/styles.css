@@ -68,6 +68,14 @@ body {
   gap: 12px;
 }
 
+.status-message {
+  font-size: 13px;
+  color: var(--accent);
+  min-height: 18px;
+  text-align: right;
+  max-width: 220px;
+}
+
 .control {
   display: flex;
   flex-direction: column;
@@ -131,6 +139,20 @@ button.primary:hover {
   justify-content: center;
 }
 
+.pile.drop-target {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pile.drop-target.active-drop {
+  border-color: rgba(241, 193, 79, 0.7);
+  box-shadow: 0 0 0 2px rgba(241, 193, 79, 0.35) inset;
+}
+
+.tableau-column.active-drop {
+  box-shadow: 0 0 0 2px rgba(241, 193, 79, 0.35) inset;
+  border-color: rgba(241, 193, 79, 0.5);
+}
+
 .pile-label {
   font-size: 18px;
   color: rgba(255, 255, 255, 0.35);
@@ -149,6 +171,64 @@ button.primary:hover {
   border-radius: 14px;
   background: rgba(9, 24, 32, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+}
+
+.card {
+  width: 120px;
+  height: 170px;
+  border-radius: 14px;
+  background: rgba(245, 241, 232, 0.96);
+  color: #1e1b16;
+  box-shadow: 0 12px 25px rgba(4, 12, 18, 0.35);
+  position: absolute;
+  left: 6px;
+  user-select: none;
+  touch-action: none;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 10px;
+  font-weight: 600;
+}
+
+.card.face-down {
+  background: linear-gradient(135deg, #1f2f43, #0b1420);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.card .corner {
+  font-size: 14px;
+}
+
+.card .center {
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+}
+
+.card .corner.bottom {
+  transform: rotate(180deg);
+  justify-self: end;
+}
+
+.card.dragging {
+  opacity: 0.85;
+  cursor: grabbing;
+}
+
+.drag-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.drag-layer .card {
+  box-shadow: 0 18px 30px rgba(4, 12, 18, 0.5);
+}
+
+.card-stack-spacer {
+  height: 26px;
 }
 
 .stats {
