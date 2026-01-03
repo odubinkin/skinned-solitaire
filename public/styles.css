@@ -197,7 +197,7 @@ button.primary:hover {
   padding: 0;
 }
 
-.card.face-down {
+.card.face-down:not(.card-skin) {
   background: linear-gradient(135deg, #1f2f43, #0b1420);
   color: rgba(255, 255, 255, 0.6);
 }
