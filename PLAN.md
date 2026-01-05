@@ -8,6 +8,7 @@
 - [ ] [T-027] Implement game logic and statistics
 - [ ] [T-028] Add card skins and skin selector UI
 - [ ] [T-029] Fix build error and write app README
+- [ ] [T-030] Update README run command to npx serve
 
 ## Done
 

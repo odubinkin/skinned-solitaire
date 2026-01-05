@@ -39,13 +39,13 @@ The build step regenerates `public/skins/index.json` and compiles `src/main.ts` 
 
 ## Run
 
-Serve the `public/` directory with any static server:
+Serve the `public/` directory with a static server:
 
 ```bash
-python -m http.server --directory public
+npx serve public
 ```
 
-Then open `http://localhost:8000` in your browser.
+Then open the URL shown in the terminal.
 
 ## Controls
 
