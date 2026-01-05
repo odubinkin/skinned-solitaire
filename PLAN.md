@@ -7,6 +7,7 @@
 - [ ] [T-026] Build Solitaire game scaffold
 - [ ] [T-027] Implement game logic and statistics
 - [ ] [T-028] Add card skins and skin selector UI
+- [ ] [T-029] Fix build error and write app README
 
 ## Done
 

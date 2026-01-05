@@ -23,6 +23,14 @@
       "priority": "high",
       "owner": "orchestrator",
       "tags": ["solitaire", "skins", "assets"]
+    },
+    {
+      "id": "T-029",
+      "title": "Fix build error and write app README",
+      "status": "DOING",
+      "priority": "med",
+      "owner": "orchestrator",
+      "tags": ["docs", "build"]
     }
   ]
 }

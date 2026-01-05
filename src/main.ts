@@ -439,14 +439,15 @@ function handlePointerDown(event: PointerEvent) {
 
 function handlePointerMove(event: PointerEvent) {
   if (!dragState) return;
-  const deltaX = event.clientX - dragState.offsetX;
-  const deltaY = event.clientY - dragState.offsetY;
-  const cards = Array.from(dragState.layer.querySelectorAll(".card"));
+  const activeDrag = dragState;
+  const deltaX = event.clientX - activeDrag.offsetX;
+  const deltaY = event.clientY - activeDrag.offsetY;
+  const cards = Array.from(activeDrag.layer.querySelectorAll(".card"));
   cards.forEach((card, index) => {
     const el = card as HTMLElement;
     el.style.transform = `translate(${deltaX}px, ${deltaY}px)`;
-    el.style.top = `${dragState.offsetY - 80 + index * 26}px`;
-    el.style.left = `${dragState.offsetX - 60}px`;
+    el.style.top = `${activeDrag.offsetY - 80 + index * 26}px`;
+    el.style.left = `${activeDrag.offsetX - 60}px`;
   });
 
   const target = getDropTarget(event.clientX, event.clientY);
